@@ -1,0 +1,7 @@
+TUMS CoDrive V1.2
+The accepted design reference is source/design/Approved_V1_1_Design_Reference.webp.
+Build: :app:assembleDebug with Gradle 8.9, JDK 17, and Android SDK 35.
+Verified APK signature and included passenger asset.
+Verified the passenger JavaScript tab and page transitions.
+Verified the local gateway returns the passenger page for a valid token, rejects an invalid token, and closes the listener at session end.
+The APK is a debug build. Device installation, iOS and Android visual checks, Lenovo hotspot pairing, and wireless Android Auto have not been tested on this revision.

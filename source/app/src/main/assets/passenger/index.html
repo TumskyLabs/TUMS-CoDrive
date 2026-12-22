@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2545">
+<title>TUMS CoDrive · Passenger</title>
+<style>
+  :root { font: 16px system-ui, -apple-system, sans-serif; color: #14233a; background: #edf3fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  button { font: inherit; min-height: 44px; cursor: pointer; }
+  button:disabled, input:disabled { cursor: default; opacity: .6; }
+  button:focus-visible { outline: 3px solid #0784ef; outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  header, footer { background: #0b2545; color: white; }
+  header { padding: calc(14px + env(safe-area-inset-top)) 16px 14px; }
+  .brand, main, .footer-inner { max-width: 500px; margin: auto; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #087be8; }
+  h1 { font-size: 21px; margin: 0; }
+  .brand small { color: #c3d7ef; }
+  main { padding: 14px 14px calc(90px + env(safe-area-inset-bottom)); }
+  .card, .status { background: white; border-radius: 20px; padding: 16px; margin-bottom: 12px; box-shadow: 0 3px 12px #162e5210; }
+  .status { display: flex; align-items: center; gap: 10px; }
+  .status::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #16804a; flex: none; }
+  .tabs, .actions, .footer-inner { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+  .tabs { margin-bottom: 12px; }
+  .tabs button, .actions button { border: 0; border-radius: 16px; color: #172c4c; background: #dbe8f9; padding: 0 5px; font-weight: 650; font-size: .86rem; }
+  .tabs [aria-pressed="true"], .controls .play { background: #0865da; color: white; }
+  h2 { margin: 0 0 10px; font-size: 18px; }
+  p { margin: 4px 0 0; color: #526783; font-size: .86rem; line-height: 1.4; }
+  .track { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .cover { display: grid; place-items: center; width: 64px; height: 64px; flex: none; border-radius: 14px; color: white; background: linear-gradient(145deg, #0b2545, #177cef); font-size: 28px; }
+  input { font: inherit; }
+  input[type="range"] { width: 100%; accent-color: #0865da; margin: 5px 0; }
+  input[type="search"] { width: 100%; min-height: 44px; border: 1px solid #b8cae0; border-radius: 13px; padding: 8px 12px; background: #f0f5fb; margin-bottom: 10px; }
+  .controls { display: flex; align-items: center; justify-content: space-evenly; margin: 6px 0; }
+  .controls button { color: #182f4e; background: transparent; min-width: 44px; border: 0; border-radius: 50%; font-size: 20px; }
+  .controls .play { width: 54px; height: 54px; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; padding: 6px 10px calc(6px + env(safe-area-inset-bottom)); }
+  footer button { border: 0; border-radius: 14px; color: #d2e3f6; background: transparent; font-size: .82rem; }
+  footer button[aria-pressed="true"] { background: #145fbd; color: white; }
+</style>
+</head>
+<body>
+<header><div class="brand">
+  <span class="logo" aria-hidden="true">◆</span>
+  <div><h1>TUMS CoDrive</h1><small>Passenger</small></div>
+</div></header>
+<main>
+  <div class="status"><div><strong>Connected to Driver</strong><p>Local connection established. Vehicle controls are unavailable in this preview.</p></div></div>
+  <div id="control">
+    <nav class="tabs" aria-label="Passenger controls">
+      <button type="button" data-tab="music" aria-controls="music" aria-pressed="true">Music</button>
+      <button type="button" data-tab="navigation" aria-controls="navigation" aria-pressed="false">Navigation</button>
+      <button type="button" data-tab="volume" aria-controls="volume" aria-pressed="false">Volume</button>
+    </nav>
+    <section class="card" id="music" aria-label="Music">
+      <div class="track"><span class="cover" aria-hidden="true">♫</span><div><strong>No track information</strong><p>Now playing</p></div></div>
+      <input type="range" value="0" aria-label="Playback position" disabled>
+      <div class="controls">
+        <button type="button" aria-label="Shuffle" disabled>⤨</button>
+        <button type="button" aria-label="Previous track" disabled>⏮</button>
+        <button type="button" class="play" aria-label="Play" disabled>▶</button>
+        <button type="button" aria-label="Next track" disabled>⏭</button>
+        <button type="button" aria-label="Repeat" disabled>↻</button>
+      </div>
+      <div class="actions"><button type="button" disabled>Select Music App</button></div>
+    </section>
+    <section class="card" id="navigation" hidden>
+      <h2>Navigation</h2>
+      <input type="search" placeholder="Where do you want to go?" aria-label="Destination" disabled>
+      <div class="actions"><button type="button" disabled>Google Maps</button><button type="button" disabled>Waze</button></div>
+    </section>
+    <section class="card" id="volume" hidden>
+      <h2>Media Volume</h2>
+      <input type="range" value="0" aria-label="Media volume" disabled>
+      <div class="actions"><button type="button" disabled>Volume down</button><button type="button" disabled>Volume up</button></div>
+    </section>
+  </div>
+  <section class="card" id="favorites" hidden><h2>Favorites</h2><p>Saved places and tracks are unavailable in this preview.</p></section>
+  <section class="card" id="settings" hidden><h2>Connection</h2><p>Stay on the Lenovo D2 Pro Wi-Fi while using CoDrive. If the driver ends the session, ask for a new invitation.</p></section>
+</main>
+<footer><nav class="footer-inner" aria-label="Passenger navigation">
+  <button type="button" data-page="control" aria-controls="control" aria-pressed="true">Control</button>
+  <button type="button" data-page="favorites" aria-controls="favorites" aria-pressed="false">Favorites</button>
+  <button type="button" data-page="settings" aria-controls="settings" aria-pressed="false">Settings</button>
+</nav></footer>
+<script>
+function setupSelector(key) {
+  const buttons = document.querySelectorAll('[data-' + key + ']');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach(other => {
+      const selected = other === button;
+      other.setAttribute('aria-pressed', String(selected));
+      document.getElementById(other.dataset[key]).hidden = !selected;
+    });
+  }));
+}
+setupSelector('tab');
+setupSelector('page');
+</script>
+</body>
+</html>
